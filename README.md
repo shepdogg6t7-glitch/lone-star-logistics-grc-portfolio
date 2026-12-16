@@ -28,6 +28,8 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 
 ## Portfolio Projects
 
+**Study guide:** [My GRC Projects — Study & Interview Book](MY_GRC_PROJECTS_STUDY_INTERVIEW_BOOK.md)
+
 | Project | Demonstrated Skill | Key Artifact |
 |---|---|---|
 | [01 — Cyber Risk Assessment](projects/01-risk-assessment/) | Risk identification, scoring, treatment planning, and CI validation of portfolio artifacts | [Risk register](projects/01-risk-assessment/risk-register.csv) |

@@ -1,0 +1,105 @@
+# My GRC Projects — Study & Interview Book
+
+## 0. Executive Summary and Scope
+
+This study guide describes a fictional enterprise GRC portfolio for **Lone Star Logistics** and a simulated cloud supplier, **Atlas Cloud Systems**. The portfolio demonstrates executable GRC practices: Python validators and GitHub Actions checks keep assessment data, scoring methods, and documented results consistent.
+
+All organizations, suppliers, findings, and evidence scenarios are fictional. The artifacts demonstrate assessment methods; they do not represent a real audit, certification, authorization, or operating control environment.
+
+## 1. Project 01 — Cyber Risk Assessment
+
+**Directory:** `projects/01-risk-assessment/`
+
+The risk register scores likelihood and impact from 1 to 5. The inherent and residual scores are their respective likelihood-impact products.
+
+| Score | Rating |
+|---:|---|
+| 1–6 | Low |
+| 7–14 | Medium |
+| 15–20 | High |
+| 21–25 | Critical |
+
+The portfolio validator checks CSV structure, required values, score calculations, rating labels, duplicate risk IDs, and consistency between the README's documented bands and the validator. Thirteen regression tests exercise key valid and invalid cases.
+
+**Key finding:** LSL-R-001, ransomware affecting the Logistics Core Platform, scores 20/25 — High. Its residual score of 12/25 — Medium is conditional on the proposed treatments; the risk remains open until implementation is evidenced.
+
+**Interview talking point:** I converted a risk-scoring method into an automated CI quality gate. It caught an inconsistent severity label and now checks both the arithmetic and the documented rating bands.
+
+## 2. Project 02 — ISO/IEC 27001:2022 Gap Assessment
+
+**Directory:** `projects/02-iso27001-gap-assessment/`
+
+The assessment references the 93 Annex A controls across organizational (A.5), people (A.6), physical (A.7), and technological (A.8) groups. It assesses a **sample of 15 controls**, not the complete Annex A catalogue.
+
+| Status | Sample count |
+|---|---:|
+| Implemented | 0 |
+| Partially implemented | 10 |
+| Not implemented | 5 |
+| Not applicable | 0 |
+
+The CI validator checks that each control ID is in the Annex A ID range and that the Statement of Applicability (SoA) counts match `gap-assessment.csv`. The assessment distinguishes written policy from evidence that a control operates. It does not claim certification or full conformity.
+
+**Interview talking point:** I treated evidence as part of the rating decision. A policy or architecture diagram can show design intent, but without operational evidence I did not rate the control fully implemented.
+
+## 3. Project 03 — Third-Party Risk Management
+
+**Directory:** `projects/03-third-party-risk/`
+
+The simulated supplier, **Atlas Cloud Systems**, hosts the Logistics Core Platform. Seven security domains are scored from 1 to 5, for a maximum of 35. The assessment records a composite score of **23/35** and a **conditional approval** decision.
+
+Priority evidence gaps include privileged-account MFA and a recovery test that demonstrates Lone Star Logistics-specific recovery objectives. Contract and ongoing-monitoring conditions also address incident notification, subprocessor changes, and annual reassessment.
+
+The score is a due-diligence indicator, not a probability or a substitute for reviewing individual findings. Evidence is requested, not represented as collected.
+
+**Interview talking point:** I tied supplier tiering and a questionnaire result to an actionable decision, with conditions that must be closed before expanded access or renewal.
+
+## 4. Project 04 — TX-RAMP Practice Mapping
+
+**Directory:** `projects/04-tx-ramp-mapping/`
+
+This is a fictional Level 2 practice mapping for a hypothetical public-sector contract flow-down. Lone Star Logistics is not represented as a Texas state agency or as TX-RAMP authorized. Proposed family associations and evidence requests are not official control determinations.
+
+The CSV includes six draft mappings:
+
+| NIST SP 800-53 Rev. 5 control(s) | Proposed TX-RAMP family | Status |
+|---|---|---|
+| RA-5 | Risk Assessment | Proposed |
+| SI-2 | System and Information Integrity | Proposed |
+| CM-8 | Configuration Management | Proposed |
+| SI-7 | System and Information Integrity | Proposed |
+| SA-4 / SA-9 | System and Services Acquisition | Proposed |
+| SA-12 | System and Services Acquisition | Inferred — pending workbook |
+
+The SA-12 family association is explicitly an inference and must be checked against the official TX-RAMP Baseline Controls 2.0 workbook. The mapping lists evidence to request; it does not claim that evidence exists. Separate SR-3/SR-4 rows are not included pending workbook confirmation.
+
+The permissive validator checks CSV headers and row shape, NIST control-ID format (including slash-separated IDs), allowed mapping statuses, non-empty fields, and recognized family names. Three regression tests check malformed IDs, unknown statuses, and empty evidence.
+
+**TX-RAMP source figures are verification-required:** working notes cite 117 Level 1 controls, 223 Level 2 controls across 17 families, and quarterly Level 2 SPECTRIM reporting versus annual Level 1 reporting. Confirm these counts and reporting requirements against the applicable current TX-RAMP Program Manual and baseline workbook before using them as authoritative.
+
+**Interview talking point:** I kept the crosswalk permissive because the official baseline workbook was not available. I labeled the one inferred family association instead of encoding an unverified mapping as fact.
+
+## 5. Cross-Cutting — DevSecOps and CI
+
+**Workflow:** `.github/workflows/portfolio-validation.yml`
+
+GitHub Actions runs on relevant pushes and pull requests touching the four project directories. It runs the 13 risk/ISO regression tests, validates the risk/ISO/supplier artifacts, runs the three TX-RAMP regression tests, and validates the TX-RAMP mapping.
+
+Workflow hardening includes:
+
+1. Job-scoped `GITHUB_TOKEN` permission: `contents: read`.
+2. `actions/checkout@v5`.
+3. `persist-credentials: false`, so checkout removes the temporary fetch credential before the Python validation steps.
+
+The workflow run for the Project 04 integration succeeded on commit `20104bd`; the SA-12 family-label update also passed CI on commit `74d4b01`.
+
+**Interview talking point:** I applied the same engineering principle to the governance artifacts themselves: validate them automatically, keep token permissions narrow, and avoid persisting checkout credentials into later steps.
+
+## 6. Study and Interview Prompts
+
+Keep answers grounded in the fictional portfolio and distinguish simulations from real work.
+
+- Which assessment decision was hardest to make, and what evidence would change it? **[FILL: personal reflection]**
+- What did the CI check catch, and what failure could it prevent in future edits? **[FILL: personal reflection]**
+- What would you verify first if the official TX-RAMP workbook became available? **[FILL: personal reflection]**
+- Which part of the project would you improve next, and why? **[FILL: personal reflection]**
