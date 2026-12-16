@@ -24,6 +24,7 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 | `projects/01-risk-assessment/` | Enterprise cyber risk assessment plus a GitHub Actions validator covering risk, ISO gap, and supplier assessment data |
 | `projects/02-iso27001-gap-assessment/` | Mock ISO/IEC 27001:2022 gap assessment and remediation roadmap |
 | `projects/03-third-party-risk/` | Simulated supplier security questionnaire and risk assessment |
+| `projects/04-tx-ramp-mapping/` | Fictional TX-RAMP Level 2 practice mapping; SR family mapping is explicitly pending workbook confirmation |
 
 ## Portfolio Projects
 
@@ -32,6 +33,7 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 | [01 — Cyber Risk Assessment](projects/01-risk-assessment/) | Risk identification, scoring, treatment planning, and CI validation of portfolio artifacts | [Risk register](projects/01-risk-assessment/risk-register.csv) |
 | [02 — ISO 27001 Gap Assessment](projects/02-iso27001-gap-assessment/) | ISMS gap analysis, control testing, and remediation planning | [Gap assessment](projects/02-iso27001-gap-assessment/gap-assessment.csv) |
 | [03 — Third-Party Risk](projects/03-third-party-risk/) | Supplier tiering, questionnaire review, evidence validation, and due diligence | [Supplier assessment](projects/03-third-party-risk/supplier-assessment.md) |
+| [04 — TX-RAMP Mapping](projects/04-tx-ramp-mapping/) | Permissive format validation for a fictional Level 2 practice mapping | [Control mapping](projects/04-tx-ramp-mapping/control-mapping.csv) |
 
 ## Framework Mapping
 

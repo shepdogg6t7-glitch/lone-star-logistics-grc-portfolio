@@ -6,12 +6,14 @@ on:
       - "projects/01-risk-assessment/**"
       - "projects/02-iso27001-gap-assessment/**"
       - "projects/03-third-party-risk/**"
+      - "projects/04-tx-ramp-mapping/**"
       - ".github/workflows/portfolio-validation.yml"
   push:
     paths:
       - "projects/01-risk-assessment/**"
       - "projects/02-iso27001-gap-assessment/**"
       - "projects/03-third-party-risk/**"
+      - "projects/04-tx-ramp-mapping/**"
       - ".github/workflows/portfolio-validation.yml"
 
 jobs:
@@ -27,3 +29,7 @@ jobs:
         run: python3 -m unittest discover -s projects/01-risk-assessment -p 'test_*.py' -v
       - name: Validate portfolio artifacts
         run: python3 projects/01-risk-assessment/validate_portfolio.py
+      - name: Run TX-RAMP mapping tests
+        run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_*.py' -v
+      - name: Validate TX-RAMP mapping
+        run: python3 projects/04-tx-ramp-mapping/validate_tx_ramp.py
