@@ -99,7 +99,32 @@ The workflow run for the Project 04 integration succeeded on commit `20104bd`; t
 
 Keep answers grounded in the fictional portfolio and distinguish simulations from real work.
 
-- Which assessment decision was hardest to make, and what evidence would change it? **[FILL: personal reflection]**
-- What did the CI check catch, and what failure could it prevent in future edits? **[FILL: personal reflection]**
-- What would you verify first if the official TX-RAMP workbook became available? **[FILL: personal reflection]**
-- Which part of the project would you improve next, and why? **[FILL: personal reflection]**
+### What I Would Do Differently
+
+Write these in your own words; focus on the decision, the trade-off, and what you would change with more time or evidence.
+
+1. **Project 01 — Risk assessment:** Which likelihood, impact, or residual-risk assumption would you revisit first? What evidence would change your score? **[FILL: personal reflection]**
+2. **Project 02 — ISO gap assessment:** What evidence would you collect earlier or sample differently to make the control ratings more defensible? **[FILL: personal reflection]**
+3. **Project 03 — Third-party risk:** Which supplier evidence request or contract condition would you prioritize differently, and why? **[FILL: personal reflection]**
+4. **Project 04 — TX-RAMP mapping:** What would you defer or redesign until the official baseline workbook was available? **[FILL: personal reflection]**
+5. **CI / DevSecOps:** Which validation or workflow safeguard would you add next without making the pipeline unnecessarily complex? **[FILL: personal reflection]**
+
+### Interview Question Bank
+
+- Why did LSL-R-001 score High rather than Critical, and how does the residual score depend on treatment evidence?
+- How does the risk validator detect an incorrect score or rating band?
+- Why distinguish a written policy from evidence that a control operates?
+- What does the SoA count reconciliation catch?
+- What does the Atlas Cloud Systems score of 23/35 tell you, and what does it not tell you?
+- What findings must be resolved before the simulated supplier's conditional approval can be expanded or renewed?
+- Why is the TX-RAMP validator permissive, and what would change after obtaining the official workbook?
+- How does the workflow limit `GITHUB_TOKEN` permissions and prevent checkout credentials persisting into later steps?
+- Which negative test best demonstrates that the CI check fails safely on bad input?
+
+### Open Questions Before External Use
+
+- Obtain the official TX-RAMP Baseline Controls 2.0 workbook and confirm the SA-12 family mapping.
+- Verify the working TX-RAMP baseline counts and SPECTRIM reporting cadence against current official materials.
+- Confirm the hypothetical state-agency contract scope and impact categorization before describing Level 2 as the scenario target.
+- Keep evidence requests distinct from collected evidence; replace simulation language only when real evidence exists.
+- Revisit residual-risk estimates after each treatment is implemented and independently validated.
