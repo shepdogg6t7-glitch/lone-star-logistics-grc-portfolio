@@ -29,6 +29,10 @@ jobs:
         run: python3 -m unittest discover -s projects/01-risk-assessment -p 'test_*.py' -v
       - name: Validate portfolio artifacts
         run: python3 projects/01-risk-assessment/validate_portfolio.py
+      - name: Supplier decision tests
+        run: python3 -m unittest discover -s projects/03-third-party-risk -p 'test_validate_decision.py' -v
+      - name: Validate supplier decision
+        run: python3 projects/03-third-party-risk/validate_decision.py
       - name: Run TX-RAMP mapping tests
         run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_validate_tx_ramp.py' -v
       - name: Validate TX-RAMP mapping

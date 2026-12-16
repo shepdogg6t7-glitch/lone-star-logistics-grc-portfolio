@@ -22,7 +22,10 @@ The assessment follows the Lone Star Logistics Vendor Risk Management Policy:
 
 - [Supplier assessment](supplier-assessment.md) — simulated provider profile and final risk decision
 - [Security questionnaire](supplier-questionnaire.md) — reusable due-diligence template
+- [Scoring thresholds](scoring-thresholds.md) — domain definitions, composite bands, and ordered decision rules
+- [Completed sample questionnaire](sample-completed-questionnaire.md) — simulated supplier responses with evidence status and reviewer notes
 - [Contract requirements](contract-security-requirements.md) — minimum clauses for critical suppliers
+- `validate_decision.py` and `test_validate_decision.py` — verify the assessment decision against the recorded domain scores in CI
 
 ## Assessment Decision
 
