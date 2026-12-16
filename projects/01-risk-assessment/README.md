@@ -23,6 +23,13 @@ The residual rating reflects the controls after planned or existing treatments a
 
 - [Risk register](risk-register.csv) — risk scenarios, ratings, controls, owners, and target dates
 - [Executive summary](executive-summary.md) — key themes and recommended decisions
+- [CSV validator](validate_risk_register.py) — checks schema, score math, and rating bands
+
+## DevSecOps Pipeline Check
+
+GitHub Actions runs the validator when this project changes in a pull request or push. It verifies the register columns, enforces 1-5 likelihood and impact values, recalculates inherent and residual scores, and checks that each rating matches the documented bands. For example, a score of 20 must be rated **High**, not **Critical**; the check caught and corrected that mismatch in LSL-R-001.
+
+**Interview story:** I added a lightweight CI quality gate to a GRC risk register, turning scoring methodology into an executable control. It caught an inconsistent severity label before review and now prevents incorrect math or rating bands from being merged.
 
 ## Executive Results
 

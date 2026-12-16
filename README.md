@@ -21,7 +21,7 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 | `policies/` | Access Control, Incident Response, and Vendor Risk Management policies (NIST CSF PR/GV) |
 | `risk-register.md` | Structured risk matrix — likelihood, impact, priority, control mapping (NIST CSF ID/GV) |
 | `hardening-audit/` | CIS Benchmark–based audit checklist and validation script (NIST CSF PR/DE) |
-| `projects/01-risk-assessment/` | Enterprise cyber risk assessment register with scenario-based likelihood and impact scoring |
+| `projects/01-risk-assessment/` | Enterprise cyber risk assessment register with scenario-based likelihood and impact scoring, validated automatically in GitHub Actions |
 | `projects/02-iso27001-gap-assessment/` | Mock ISO/IEC 27001:2022 gap assessment and remediation roadmap |
 | `projects/03-third-party-risk/` | Simulated supplier security questionnaire and risk assessment |
 
@@ -29,7 +29,7 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 
 | Project | Demonstrated Skill | Key Artifact |
 |---|---|---|
-| [01 — Cyber Risk Assessment](projects/01-risk-assessment/) | Risk identification, scoring, treatment planning, and executive reporting | [Risk register](projects/01-risk-assessment/risk-register.csv) |
+| [01 — Cyber Risk Assessment](projects/01-risk-assessment/) | Risk identification, scoring, treatment planning, and CI-validated risk data | [Risk register](projects/01-risk-assessment/risk-register.csv) |
 | [02 — ISO 27001 Gap Assessment](projects/02-iso27001-gap-assessment/) | ISMS gap analysis, control testing, and remediation planning | [Gap assessment](projects/02-iso27001-gap-assessment/gap-assessment.csv) |
 | [03 — Third-Party Risk](projects/03-third-party-risk/) | Supplier tiering, questionnaire review, evidence validation, and due diligence | [Supplier assessment](projects/03-third-party-risk/supplier-assessment.md) |
 
