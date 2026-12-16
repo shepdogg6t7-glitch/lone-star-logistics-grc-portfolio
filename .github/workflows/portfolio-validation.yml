@@ -1,8 +1,5 @@
 name: GRC portfolio validation
 
-permissions:
-  contents: read
-
 on:
   pull_request:
     paths:
@@ -20,6 +17,8 @@ on:
 jobs:
   validate-portfolio:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v5
         with:
