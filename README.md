@@ -22,6 +22,10 @@ This repository simulates a full GRC program lifecycle for **Lone Star Logistics
 
 The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE.md`) is based on a real Cisco Packet Tracer lab build — the routing, DHCP relay behavior, and the diagnosed connectivity incident are genuine, not hypothetical.
 
+Projects 01–03 were inspired by the “GRC Simplified, Episode 08” post by Pruthviraj Dharmraj Patil on building GRC portfolio projects without work experience. The scope, content, and validation tooling beyond that template are my own.
+
+Built with AI assistance (GitHub Copilot and Claude) for drafting and code. I set the scope and reviewed the output.
+
 ## Repository Structure
 
 | File | Contents |
