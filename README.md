@@ -1,6 +1,16 @@
 # Lone Star Logistics — GRC Portfolio Case Study
 
-A governance, risk, and compliance portfolio built around a fictitious mid-sized logistics company, mapped end-to-end to the NIST Cybersecurity Framework (CSF) v2.0.
+An applied governance, risk, and compliance portfolio covering cyber risk assessment, ISO/IEC 27001 readiness, supplier due diligence, and a TX-RAMP practice mapping. NIST CSF v2.0 informs the portfolio alongside framework-specific assessments.
+
+> **Scenario boundary:** Lone Star Logistics and Atlas Cloud Systems are fictional. Assessment results, supplier evidence, and the TX-RAMP mapping are simulated and are not claims of certification, authorization, or operating effectiveness. The Cisco Packet Tracer network lab and its troubleshooting exercise are real portfolio work.
+
+## Start Here
+
+- [Study and interview guide](MY_GRC_PROJECTS_STUDY_INTERVIEW_BOOK.md)
+- [Cyber risk assessment](projects/01-risk-assessment/)
+- [ISO 27001 gap assessment](projects/02-iso27001-gap-assessment/)
+- [Third-party risk assessment](projects/03-third-party-risk/)
+- [TX-RAMP practice mapping](projects/04-tx-ramp-mapping/)
 
 ## About This Project
 
