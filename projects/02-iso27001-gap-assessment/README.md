@@ -31,4 +31,4 @@ The mock assessment focuses on areas supported by the existing Lone Star Logisti
 - Access control and privileged access
 - Configuration, logging, vulnerability, backup, and incident management
 
-The strongest position is incident response documentation. The largest gaps are evidence of operating effectiveness, supplier due diligence, and backup/recovery testing.
+The existing policies and incident response plan provide a useful documentation baseline, but this sample does not assess the Annex A incident-management controls, so it does not claim incident response as a tested strength. None of the sampled controls has complete operating evidence; the controls are either partially implemented or not implemented. The largest gaps are operating evidence, supplier due diligence, and backup/recovery testing.

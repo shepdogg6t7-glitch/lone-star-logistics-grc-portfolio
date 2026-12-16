@@ -6,9 +6,12 @@
 
 | Status | Count | Interpretation |
 |---|---:|---|
-| Implemented | 2 | Control exists and is supported by documented evidence |
-| Partially implemented | 8 | Control has some evidence but gaps remain |
+| Implemented | 0 | No sampled control has complete operating evidence |
+| Partially implemented | 10 | Control has some evidence but gaps remain |
 | Not implemented | 5 | Control or sufficient operating evidence is absent |
+| Not applicable | 0 | No sampled control was excluded |
+
+These counts cover only the controls sampled in this gap assessment, not all 93 Annex A controls.
 
 ## Scope Exclusions
 

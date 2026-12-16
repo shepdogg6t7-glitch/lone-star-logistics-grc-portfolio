@@ -31,7 +31,9 @@ The vendor provided a SOC 2 Type II report, BCP summary, and questionnaire respo
 | Vulnerability management | 4 | Regular scanning and remediation SLAs are documented |
 | Subprocessor management | 3 | List exists but change-notification terms require clarification |
 
-**Composite score:** 23/35 (high risk in one or more critical domains)
+**Composite score:** 23/35 (sum of seven domain scores; maximum 35)
+
+This score is a due-diligence indicator, not a probability or a substitute for reviewing critical findings individually. The conditional-approval decision is driven in particular by incomplete privileged MFA evidence and unvalidated recovery capability.
 
 ## 3. Risk Decision
 

@@ -23,13 +23,14 @@ The residual rating reflects the controls after planned or existing treatments a
 
 - [Risk register](risk-register.csv) — risk scenarios, ratings, controls, owners, and target dates
 - [Executive summary](executive-summary.md) — key themes and recommended decisions
-- [CSV validator](validate_risk_register.py) — checks schema, score math, and rating bands
+- [Portfolio validator](validate_portfolio.py) — checks risk scoring, gap-assessment controls and counts, supplier scoring, and documented rating bands
+- [Unit tests](test_validate_portfolio.py) — 13 regression tests run in CI
 
 ## DevSecOps Pipeline Check
 
-GitHub Actions runs the validator when this project changes in a pull request or push. It verifies the register columns, enforces 1-5 likelihood and impact values, recalculates inherent and residual scores, and checks that each rating matches the documented bands. For example, a score of 20 must be rated **High**, not **Critical**; the check caught and corrected that mismatch in LSL-R-001.
+GitHub Actions runs the portfolio validator and its regression tests when any of the three GRC projects changes in a pull request or push. It verifies CSV structure, Annex A control IDs, Statement of Applicability counts, supplier score math, inherent and residual risk math, and consistency between the rating bands in this README and the validator. For example, a score of 20 must be rated **High**, not **Critical**; the check caught and corrected that mismatch in LSL-R-001.
 
-**Interview story:** I added a lightweight CI quality gate to a GRC risk register, turning scoring methodology into an executable control. It caught an inconsistent severity label before review and now prevents incorrect math or rating bands from being merged.
+**Interview story:** I added a lightweight CI quality gate to GRC deliverables, turning assessment rules into executable controls. It caught an inconsistent severity label before review and now prevents incorrect risk math, invalid control IDs, stale status counts, and supplier score discrepancies from being merged.
 
 ## Executive Results
 

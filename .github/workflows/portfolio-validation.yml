@@ -1,0 +1,25 @@
+name: GRC portfolio validation
+
+on:
+  pull_request:
+    paths:
+      - "projects/01-risk-assessment/**"
+      - "projects/02-iso27001-gap-assessment/**"
+      - "projects/03-third-party-risk/**"
+      - ".github/workflows/portfolio-validation.yml"
+  push:
+    paths:
+      - "projects/01-risk-assessment/**"
+      - "projects/02-iso27001-gap-assessment/**"
+      - "projects/03-third-party-risk/**"
+      - ".github/workflows/portfolio-validation.yml"
+
+jobs:
+  validate-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run portfolio validation tests
+        run: python3 -m unittest discover -s projects/01-risk-assessment -p 'test_*.py' -v
+      - name: Validate portfolio artifacts
+        run: python3 projects/01-risk-assessment/validate_portfolio.py
