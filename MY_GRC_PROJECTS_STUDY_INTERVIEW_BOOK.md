@@ -58,9 +58,9 @@ The score is a due-diligence indicator, not a probability or a substitute for re
 
 **Directory:** `projects/04-tx-ramp-mapping/`
 
-This is a fictional Level 2 practice mapping for a hypothetical public-sector contract flow-down. Lone Star Logistics is not represented as a Texas state agency or as TX-RAMP authorized. Proposed family associations and evidence requests are not official control determinations.
+This is a fictional Level 2 practice exercise for a hypothetical public-sector contract flow-down. Lone Star Logistics is not represented as a Texas state agency or as TX-RAMP authorized. The agency is the assumed decision-maker for scope and impact level; proposed family associations and evidence requests are not official control determinations.
 
-The CSV includes six draft mappings:
+The project has two distinct crosswalks. The family-level [control-family-crosswalk.csv](projects/04-tx-ramp-mapping/control-family-crosswalk.csv) contains all 17 families and Appendix A counts; readiness is 3 Gap, 9 Partial, and 5 Not assessed, with none marked fully evidenced. The control-level [control-mapping.csv](projects/04-tx-ramp-mapping/control-mapping.csv) contains six proposals:
 
 | NIST SP 800-53 Rev. 5 control(s) | Proposed TX-RAMP family | Status |
 |---|---|---|
@@ -71,11 +71,11 @@ The CSV includes six draft mappings:
 | SA-4 / SA-9 | System and Services Acquisition | Proposed |
 | SA-12 | System and Services Acquisition | Inferred — pending workbook |
 
-The SA-12 family association is explicitly an inference and must be checked against the official TX-RAMP Baseline Controls 2.0 workbook. The mapping lists evidence to request; it does not claim that evidence exists. Separate SR-3/SR-4 rows are not included pending workbook confirmation.
+The SA-12 family association is explicitly an inference and must be checked against the official TX-RAMP Baseline Controls 2.0 workbook. NIST Rev. 5 treatment of SA-12 and the appropriate TX-RAMP family remain unresolved; remove or mark the row not mapped if the workbook does not support it. The individual mapping lists evidence to request; it does not claim that evidence exists. Separate SR-3/SR-4 rows are not included pending workbook confirmation.
 
-The permissive validator checks CSV headers and row shape, NIST control-ID format (including slash-separated IDs), allowed mapping statuses, non-empty fields, and recognized family names. Three regression tests check malformed IDs, unknown statuses, and empty evidence.
+`validate_crosswalk.py` checks all 17 family names, per-family baseline counts, totals (117 Level 1 and 223 Level 2), readiness statuses, and the figures in the README. Its seven tests cover valid totals and invalid counts, families, and statuses. The permissive `validate_tx_ramp.py` separately checks the individual mapping's CSV structure, NIST control-ID format (including slash-separated IDs), allowed mapping statuses, non-empty fields, and recognized family names. Its three tests check malformed IDs, unknown statuses, and empty evidence.
 
-**TX-RAMP source figures are verification-required:** working notes cite 117 Level 1 controls, 223 Level 2 controls across 17 families, and quarterly Level 2 SPECTRIM reporting versus annual Level 1 reporting. Confirm these counts and reporting requirements against the applicable current TX-RAMP Program Manual and baseline workbook before using them as authoritative.
+**TX-RAMP source caveats:** the crosswalk takes the 117 Level 1 and 223 Level 2 family counts from Appendix A of TX-RAMP Program Manual 4.0. The manual's recertification section cites different counts (38 and 48), and its provisional-certification text cites both 12 and 18 months. The project follows Appendix A and the 12-month period in sections 3 and 10; verify the current manual, workbook, reporting cadence, and program contact before relying on them for a real decision.
 
 **Interview talking point:** I kept the crosswalk permissive because the official baseline workbook was not available. I labeled the one inferred family association instead of encoding an unverified mapping as fact.
 
@@ -91,7 +91,7 @@ Workflow hardening includes:
 2. `actions/checkout@v5`.
 3. `persist-credentials: false`, so checkout removes the temporary fetch credential before the Python validation steps.
 
-The workflow run for the Project 04 integration succeeded on commit `20104bd`; the SA-12 family-label update also passed CI on commit `74d4b01`.
+The workflow runs both Project 04 validation layers: seven family-crosswalk tests plus its validator, and three control-mapping tests plus its validator. The family-level rules are checked against Manual 4.0 Appendix A; individual control mappings remain pending workbook confirmation.
 
 **Interview talking point:** I applied the same engineering principle to the governance artifacts themselves: validate them automatically, keep token permissions narrow, and avoid persisting checkout credentials into later steps.
 

@@ -34,7 +34,7 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 | `projects/01-risk-assessment/` | Enterprise cyber risk assessment plus a GitHub Actions validator covering risk, ISO gap, and supplier assessment data |
 | `projects/02-iso27001-gap-assessment/` | Mock ISO/IEC 27001:2022 gap assessment and remediation roadmap |
 | `projects/03-third-party-risk/` | Simulated supplier security questionnaire and risk assessment |
-| `projects/04-tx-ramp-mapping/` | Fictional TX-RAMP Level 2 practice mapping; SR family mapping is explicitly pending workbook confirmation |
+| `projects/04-tx-ramp-mapping/` | Fictional TX-RAMP Level 2 practice: 17-family readiness crosswalk plus proposed control-level mappings, including an SA-12 inference pending workbook confirmation |
 
 ## Portfolio Projects
 
@@ -45,11 +45,11 @@ The underlying network architecture referenced throughout (`NETWORK_ARCHITECTURE
 | [01 — Cyber Risk Assessment](projects/01-risk-assessment/) | Risk identification, scoring, treatment planning, and CI validation of portfolio artifacts | [Risk register](projects/01-risk-assessment/risk-register.csv) |
 | [02 — ISO 27001 Gap Assessment](projects/02-iso27001-gap-assessment/) | ISMS gap analysis, control testing, and remediation planning | [Gap assessment](projects/02-iso27001-gap-assessment/gap-assessment.csv) |
 | [03 — Third-Party Risk](projects/03-third-party-risk/) | Supplier tiering, questionnaire review, evidence validation, and due diligence | [Supplier assessment](projects/03-third-party-risk/supplier-assessment.md) |
-| [04 — TX-RAMP Mapping](projects/04-tx-ramp-mapping/) | Permissive format validation for a fictional Level 2 practice mapping | [Control mapping](projects/04-tx-ramp-mapping/control-mapping.csv) |
+| [04 — TX-RAMP Mapping](projects/04-tx-ramp-mapping/) | Family readiness crosswalk and permissive control-level practice mapping for a fictional Level 2 scenario | [Family crosswalk](projects/04-tx-ramp-mapping/control-family-crosswalk.csv) · [Control mapping](projects/04-tx-ramp-mapping/control-mapping.csv) |
 
 ## Framework Mapping
 
-All deliverables reference **NIST CSF v2.0** core functions (Govern, Identify, Protect, Detect, Respond, Recover), with explicit subcategory citations in each document.
+The portfolio uses **NIST CSF v2.0** as a primary organizing reference, with project-specific mappings to ISO/IEC 27001:2022 Annex A, NIST SP 800-53 Rev. 5, CIS Controls v8, and TX-RAMP. Framework references are scoped to each deliverable; this is not a formal assessment or certification.
 
 ## About Me
 

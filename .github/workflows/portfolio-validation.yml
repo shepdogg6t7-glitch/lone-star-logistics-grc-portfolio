@@ -30,6 +30,10 @@ jobs:
       - name: Validate portfolio artifacts
         run: python3 projects/01-risk-assessment/validate_portfolio.py
       - name: Run TX-RAMP mapping tests
-        run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_*.py' -v
+        run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_validate_tx_ramp.py' -v
       - name: Validate TX-RAMP mapping
         run: python3 projects/04-tx-ramp-mapping/validate_tx_ramp.py
+      - name: Run TX-RAMP family crosswalk tests
+        run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_validate_crosswalk.py' -v
+      - name: Validate TX-RAMP family crosswalk
+        run: python3 projects/04-tx-ramp-mapping/validate_crosswalk.py
