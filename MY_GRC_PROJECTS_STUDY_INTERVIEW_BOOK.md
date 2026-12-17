@@ -23,7 +23,7 @@ The portfolio validator checks CSV structure, required values, score calculation
 
 **Key finding:** LSL-R-001, ransomware affecting the Logistics Core Platform, scores 20/25 — High. Its residual score of 12/25 — Medium is conditional on the proposed treatments; the risk remains open until implementation is evidenced.
 
-**Interview talking point:** I converted a risk-scoring method into an automated CI quality gate. It caught an inconsistent severity label and now checks both the arithmetic and the documented rating bands.
+**Interview talking point:** While adding the CI quality gate, I corrected LSL-R-001's rating from Critical to High. The validator now checks the score-to-rating mapping so that inconsistency can't return.
 
 ## 2. Project 02 — ISO/IEC 27001:2022 Gap Assessment
 
@@ -83,7 +83,7 @@ The SA-12 family association is explicitly an inference and must be checked agai
 
 **Workflow:** `.github/workflows/portfolio-validation.yml`
 
-GitHub Actions runs on relevant pushes and pull requests touching the four project directories. It runs the 13 risk/ISO regression tests, validates the risk/ISO/supplier artifacts, runs the three TX-RAMP regression tests, and validates the TX-RAMP mapping.
+GitHub Actions runs on relevant pushes and pull requests touching the four project directories. The workflow runs 30 tests: 13 portfolio tests, 7 supplier-decision tests, 3 control-mapping tests, and 7 family-crosswalk tests. Four validators check the portfolio, supplier decision, TX-RAMP control mapping, and TX-RAMP family crosswalk.
 
 Workflow hardening includes:
 

@@ -28,9 +28,9 @@ The residual rating reflects the controls after planned or existing treatments a
 
 ## DevSecOps Pipeline Check
 
-GitHub Actions runs the portfolio validator and its regression tests when any of the three GRC projects changes in a pull request or push. It verifies CSV structure, Annex A control IDs, Statement of Applicability counts, supplier score math, inherent and residual risk math, and consistency between the rating bands in this README and the validator. For example, a score of 20 must be rated **High**, not **Critical**; the check caught and corrected that mismatch in LSL-R-001.
+GitHub Actions runs the portfolio validator and its regression tests when any of the three GRC projects changes in a pull request or push. It verifies CSV structure, Annex A control IDs, Statement of Applicability counts, supplier score math, inherent and residual risk math, and consistency between the rating bands in this README and the validator. For example, a score of 20 must be rated **High**, not **Critical**. While adding the CI quality gate, I corrected LSL-R-001's rating from Critical to High. The validator now checks the score-to-rating mapping so that inconsistency can't return.
 
-**Interview story:** I added a lightweight CI quality gate to GRC deliverables, turning assessment rules into executable controls. It caught an inconsistent severity label before review and now prevents incorrect risk math, invalid control IDs, stale status counts, and supplier score discrepancies from being merged.
+**Interview story:** I added a lightweight CI quality gate to GRC deliverables, turning assessment rules into executable controls. It now prevents incorrect risk math, invalid control IDs, stale status counts, and supplier score discrepancies from being merged.
 
 ## Executive Results
 
