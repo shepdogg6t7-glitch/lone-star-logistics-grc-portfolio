@@ -20,10 +20,12 @@ Diagnosed using a standard tiered troubleshooting model:
 flowchart LR
     Host["Spoke 1 Host"]
     Gateway["Spoke 1 Gateway"]
-    Target["HQ Hub / Opposing Spoke"]
+    HQ["HQ Hub"]
+    Spoke2["Spoke 2 Host"]
 
-    Host -->|"Ping: success"| Gateway
-    Gateway -->|"Traceroute: drops"| Target
+    Host -->|"Ping succeeds"| Gateway
+    Gateway -->|"Traceroute reaches HQ"| HQ
+    HQ -.->|"Trace drops before target"| Spoke2
 ```
 
 1. **Local gateway check** — `ping` from Spoke 1 clients to their default gateway succeeded, ruling out local Layer 1/2 or DHCP issues.
