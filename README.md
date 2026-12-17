@@ -14,7 +14,7 @@ An applied governance, risk, and compliance portfolio covering cyber risk assess
 
 ## About This Project
 
-This repository simulates a full GRC program lifecycle for **Lone Star Logistics**, a fictitious 3PL/freight logistics company (~450 employees, 1 HQ + 3 regional distribution hubs). Rather than treating policy, risk, and technical validation as separate exercises, this portfolio demonstrates a closed loop between them:
+This repository simulates a full GRC program lifecycle for **Lone Star Logistics**, a fictitious 3PL/freight logistics company (~450 employees) with an Austin headquarters, a Round Rock sales office, and a San Marcos warehouse. Rather than treating policy, risk, and technical validation as separate exercises, this portfolio demonstrates a closed loop between them:
 
 1. **Policy establishes the standard.**
 2. **Risk analysis identifies where reality falls short of that standard.**

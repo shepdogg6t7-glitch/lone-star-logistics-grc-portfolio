@@ -10,15 +10,15 @@
 
 Lone Star Logistics operates a hub-and-spoke network topology supporting continuous supply chain coordination across three sites:
 
-- **Central HQ Hub** — corporate operations, centralized DHCP, core directory services
-- **Spoke Site 1 (Sales Office)** — client onboarding, billing pipelines, dispatch routing
-- **Spoke Site 2 (Warehouse/Distribution)** — real-time inventory, cargo loading, fleet coordination
+- **Austin HQ Hub** — corporate operations, centralized DHCP, core directory services
+- **Round Rock Sales Office (Spoke 1)** — client onboarding, billing pipelines, dispatch routing
+- **San Marcos Warehouse (Spoke 2)** — real-time inventory, cargo loading, fleet coordination
 
 ```mermaid
 flowchart TD
-    HQ["HQ Hub<br/>Central Services / DHCP"]
-    Sales["Spoke 1<br/>Sales"]
-    Warehouse["Spoke 2<br/>Warehouse"]
+    HQ["Austin HQ Hub<br/>Central Services / DHCP"]
+    Sales["Round Rock<br/>Sales Office (Spoke 1)"]
+    Warehouse["San Marcos<br/>Warehouse (Spoke 2)"]
 
     HQ <-->|"Dedicated WAN<br/>Transit Subnet"| Sales
     HQ <-->|"Dedicated WAN<br/>Transit Subnet"| Warehouse

@@ -8,7 +8,7 @@
 
 ## 1. Detection & Impact
 
-**Symptoms:** Personnel at **Spoke Site 1 (Sales)** were unable to reach systems at **Spoke Site 2 (Warehouse)**, despite both spokes having a working path to HQ.
+**Symptoms:** Personnel at the **Round Rock Sales Office (Spoke 1)** were unable to reach systems at the **San Marcos Warehouse (Spoke 2)**, despite both spokes having a working path to the Austin HQ.
 
 **Business Impact (simulated):** If unresolved in a production environment, this class of fault would block Sales from pulling real-time inventory data from the Warehouse, stalling dispatch and freight scheduling decisions.
 
@@ -18,10 +18,10 @@ Diagnosed using a standard tiered troubleshooting model:
 
 ```mermaid
 flowchart LR
-    Host["Spoke 1 Host"]
-    Gateway["Spoke 1 Gateway"]
-    HQ["HQ Hub"]
-    Spoke2["Spoke 2 Host"]
+    Host["Round Rock Sales Host"]
+    Gateway["Round Rock Sales Gateway"]
+    HQ["Austin HQ Hub"]
+    Spoke2["San Marcos Warehouse Host"]
 
     Host -->|"Ping succeeds"| Gateway
     Gateway -->|"Traceroute reaches HQ"| HQ
