@@ -14,13 +14,14 @@ Lone Star Logistics operates a hub-and-spoke network topology supporting continu
 - **Spoke Site 1 (Sales Office)** — client onboarding, billing pipelines, dispatch routing
 - **Spoke Site 2 (Warehouse/Distribution)** — real-time inventory, cargo loading, fleet coordination
 
-```
-                [ HQ Hub ]  (Central Services / DHCP)
-                    ▲   ▲
-     Dedicated WAN  │   │  Dedicated WAN
-     Transit Subnet │   │  Transit Subnet
-                    ▼   ▼
-        [ Spoke 1: Sales ]   [ Spoke 2: Warehouse ]
+```mermaid
+flowchart TD
+    HQ["HQ Hub<br/>Central Services / DHCP"]
+    Sales["Spoke 1<br/>Sales"]
+    Warehouse["Spoke 2<br/>Warehouse"]
+
+    HQ <-->|"Dedicated WAN<br/>Transit Subnet"| Sales
+    HQ <-->|"Dedicated WAN<br/>Transit Subnet"| Warehouse
 ```
 
 ## 2. IP Addressing & Network Services
