@@ -16,8 +16,14 @@
 
 Diagnosed using a standard tiered troubleshooting model:
 
-```
-[Spoke 1 Host] --(ping: success)--> [Spoke 1 Gateway] --(traceroute: drops)--> [HQ Hub / opposing spoke]
+```mermaid
+flowchart LR
+    Host["Spoke 1 Host"]
+    Gateway["Spoke 1 Gateway"]
+    Target["HQ Hub / Opposing Spoke"]
+
+    Host -->|"Ping: success"| Gateway
+    Gateway -->|"Traceroute: drops"| Target
 ```
 
 1. **Local gateway check** — `ping` from Spoke 1 clients to their default gateway succeeded, ruling out local Layer 1/2 or DHCP issues.
