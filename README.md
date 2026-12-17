@@ -26,6 +26,108 @@ Projects 01–03 were inspired by the “GRC Simplified, Episode 08” post by P
 
 Built with AI assistance (GitHub Copilot and Claude) for drafting and code. I set the scope and reviewed the output.
 
+## GRC Portfolio Architecture
+
+The diagram maps the portfolio's GRC program, assessments, technical assurance, framework mapping, and artifact validation. Click a node to open its corresponding repository artifact.
+
+```mermaid
+flowchart TD
+
+subgraph group_program["GRC Program"]
+  node_policies["Program policies"]
+  node_access_policy["Access policy"]
+  node_incident_plan["Incident plan"]
+  node_vendor_policy["Vendor policy"]
+  node_incident_register["Troubleshooting incident"]
+end
+
+subgraph group_assess["Assessments"]
+  node_risk_register["Enterprise risk register<br/>[risk-register.md]"]
+  node_risk_project["Cyber risk assessment"]
+  node_iso_project["ISO gap assessment"]
+  node_supplier_project["Supplier due diligence"]
+  node_supplier_rules["Supplier scoring rules"]
+end
+
+subgraph group_technical["Technical Assurance"]
+  node_network["Network architecture"]
+  node_hardening["Host hardening audit"]
+  node_audit_results["Audit checklist and results"]
+end
+
+subgraph group_mapping["Framework Mapping"]
+  node_tx_project["TX-RAMP practice"]
+  node_tx_crosswalk["Family readiness crosswalk"]
+  node_tx_controlmap["Control-level mappings"]
+end
+
+subgraph group_validation["Artifact Validation"]
+  node_portfolio_validator["Portfolio validator"]
+  node_supplier_validator["Decision validator"]
+  node_crosswalk_validator["Crosswalk validator"]
+  node_tx_validator["Control map validator"]
+end
+
+node_engineer(("Portfolio reader"))
+
+node_engineer -->|"explores"| node_risk_project
+node_engineer -->|"explores"| node_iso_project
+node_engineer -->|"explores"| node_supplier_project
+node_engineer -->|"explores"| node_tx_project
+node_policies -->|"includes"| node_access_policy
+node_policies -->|"includes"| node_incident_plan
+node_policies -->|"includes"| node_vendor_policy
+node_risk_project -->|"records risks"| node_risk_register
+node_network -->|"incident context"| node_incident_register
+node_incident_plan -->|"formalizes response"| node_incident_register
+node_access_policy -->|"guides checks"| node_hardening
+node_hardening -.->|"produces audit"| node_audit_results
+node_supplier_rules -->|"sets decision rules"| node_supplier_project
+node_portfolio_validator -->|"validates artifacts"| node_risk_project
+node_portfolio_validator -->|"validates artifacts"| node_iso_project
+node_portfolio_validator -->|"validates artifacts"| node_supplier_project
+node_supplier_validator -->|"checks decision"| node_supplier_project
+node_crosswalk_validator -->|"checks crosswalk"| node_tx_crosswalk
+node_tx_validator -->|"checks mappings"| node_tx_controlmap
+node_tx_project -->|"includes"| node_tx_crosswalk
+node_tx_project -->|"includes"| node_tx_controlmap
+
+click node_policies "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/policies"
+click node_access_policy "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/policies/access-control-policy.md"
+click node_incident_plan "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/policies/incident-response-plan.md"
+click node_vendor_policy "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/policies/vendor-risk-management-policy.md"
+click node_risk_register "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/risk-register.md"
+click node_risk_project "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/projects/01-risk-assessment"
+click node_iso_project "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/projects/02-iso27001-gap-assessment"
+click node_supplier_project "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/projects/03-third-party-risk"
+click node_supplier_rules "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/03-third-party-risk/scoring-thresholds.md"
+click node_tx_project "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/projects/04-tx-ramp-mapping"
+click node_tx_crosswalk "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/control-family-crosswalk.csv"
+click node_tx_controlmap "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/control-mapping.csv"
+click node_network "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/NETWORK_ARCHITECTURE.md"
+click node_hardening "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/hardening-audit/hardening_auditor.py"
+click node_audit_results "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/hardening-audit"
+click node_incident_register "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/INCIDENT_RESPONSE_REGISTER.md"
+click node_portfolio_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/01-risk-assessment/validate_portfolio.py"
+click node_supplier_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/03-third-party-risk/validate_decision.py"
+click node_crosswalk_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/validate_crosswalk.py"
+click node_tx_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/validate_tx_ramp.py"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+
+class node_policies,node_access_policy,node_incident_plan,node_vendor_policy,node_incident_register toneBlue
+class node_risk_register,node_risk_project,node_iso_project,node_supplier_project,node_supplier_rules toneAmber
+class node_network,node_hardening,node_audit_results toneMint
+class node_tx_project,node_tx_crosswalk,node_tx_controlmap toneRose
+class node_portfolio_validator,node_supplier_validator,node_crosswalk_validator,node_tx_validator,node_engineer toneIndigo
+```
+
 ## Repository Structure
 
 | File | Contents |
