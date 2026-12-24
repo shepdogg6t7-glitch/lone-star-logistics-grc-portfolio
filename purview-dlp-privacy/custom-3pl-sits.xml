@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RulePackage xmlns="http://microsoft.com">
+  <RulePack id="a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d">
+    <Version major="1" minor="0" build="0" revision="0" />
+    <Publisher id="f9e8d7c6-b5a4-4321-9876-543210fedcba" />
+    <Details defaultLangCode="en-us">
+      <LocalizedDetails langcode="en-us">
+        <PublisherName>Lone Star Logistics GRC</PublisherName>
+        <Name>Lone Star Logistics 3PL Custom SIT Package</Name>
+        <Description>Custom Sensitive Information Types for 3PL driver PII, CDL records, and customs manifests.</Description>
+      </LocalizedDetails>
+    </Details>
+  </RulePack>
+
+  <Rules>
+    <!-- SIT 1: 3PL Driver CDL Profile (Maps to Tier 4: Restricted) -->
+    <Entity id="11111111-2222-3333-4444-555555555555" patternsProximity="300" recommendedConfidence="85">
+      <Pattern confidenceLevel="85">
+        <IdMatch idRef="Regex_3PL_Driver_ID" />
+        <Match idRef="Keyword_3PL_Driver_Context" />
+      </Pattern>
+      <Pattern confidenceLevel="75">
+        <IdMatch idRef="Regex_State_CDL" />
+        <Match idRef="Keyword_3PL_Driver_Context" />
+      </Pattern>
+    </Entity>
+
+    <!-- SIT 2: 3PL Customs & BOL Manifest (Maps to Tier 3: Confidential) -->
+    <Entity id="66666666-7777-8888-9999-000000000000" patternsProximity="300" recommendedConfidence="75">
+      <Pattern confidenceLevel="85">
+        <IdMatch idRef="Regex_BOL_Number" />
+        <IdMatch idRef="Regex_EIN_TaxID" />
+        <Match idRef="Keyword_3PL_Customs_Context" />
+      </Pattern>
+      <Pattern confidenceLevel="75">
+        <IdMatch idRef="Regex_BOL_Number" />
+        <Match idRef="Keyword_3PL_Customs_Context" />
+      </Pattern>
+    </Entity>
+
+    <!-- Regex Definitions -->
+    <Regex id="Regex_3PL_Driver_ID">\b3PL-DRV-\d{5}\b</Regex>
+    <Regex id="Regex_State_CDL">\b[A-Z]{1,2}\d{6,9}\b</Regex>
+    <Regex id="Regex_BOL_Number">\bBOL-\d{8}\b</Regex>
+    <Regex id="Regex_EIN_TaxID">\b\d{2}-\d{7}\b</Regex>
+
+    <!-- Supporting Keyword Dictionaries -->
+    <Keyword id="Keyword_3PL_Driver_Context">
+      <Group matchStyle="word">
+        <Term caseSensitive="false">Commercial Driver</Term>
+        <Term caseSensitive="false">CDL</Term>
+        <Term caseSensitive="false">FMCSA</Term>
+        <Term caseSensitive="false">DOT Medical</Term>
+        <Term caseSensitive="false">Drug and Alcohol Clearinghouse</Term>
+        <Term caseSensitive="false">USDOT</Term>
+      </Group>
+    </Keyword>
+
+    <Keyword id="Keyword_3PL_Customs_Context">
+      <Group matchStyle="word">
+        <Term caseSensitive="false">Commercial Invoice</Term>
+        <Term caseSensitive="false">Harmonized Tariff</Term>
+        <Term caseSensitive="false">Importer of Record</Term>
+        <Term caseSensitive="false">Consignee</Term>
+        <Term caseSensitive="false">Bill of Lading</Term>
+        <Term caseSensitive="false">Customs Entry</Term>
+      </Group>
+    </Keyword>
+
+    <LocalizedStrings>
+      <Resource idRef="11111111-2222-3333-4444-555555555555">
+        <Name default="true" langcode="en-us">3PL-Driver-CDL-Profile</Name>
+        <Description default="true" langcode="en-us">Detects Lone Star Logistics driver IDs and state CDL numbers paired with FMCSA/DOT compliance terms.</Description>
+      </Resource>
+      <Resource idRef="66666666-7777-8888-9999-000000000000">
+        <Name default="true" langcode="en-us">3PL-Customs-Manifest-Sensitive</Name>
+        <Description default="true" langcode="en-us">Detects Bill of Lading identifiers and corporate Tax IDs paired with customs manifest terminology.</Description>
+      </Resource>
+    </LocalizedStrings>
+  </Rules>
+</RulePackage>
