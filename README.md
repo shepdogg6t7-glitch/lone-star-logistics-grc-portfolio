@@ -141,6 +141,7 @@ class node_portfolio_validator,node_supplier_validator,node_crosswalk_validator,
 | `projects/02-iso27001-gap-assessment/` | Mock ISO/IEC 27001:2022 gap assessment and remediation roadmap |
 | `projects/03-third-party-risk/` | Simulated supplier security questionnaire and risk assessment |
 | `projects/04-tx-ramp-mapping/` | Fictional TX-RAMP Level 2 practice: 17-family readiness crosswalk plus proposed control-level mappings, including an SA-12 inference pending workbook confirmation |
+| `purview-dlp-privacy/` | Simulated data classification/privacy policy and Purview label/DLP design lab (not deployed; GDPR/CCPA mapping) |
 
 ## Portfolio Projects
 
@@ -152,6 +153,7 @@ class node_portfolio_validator,node_supplier_validator,node_crosswalk_validator,
 | [02 — ISO 27001 Gap Assessment](projects/02-iso27001-gap-assessment/) | ISMS gap analysis, control testing, and remediation planning | [Gap assessment](projects/02-iso27001-gap-assessment/gap-assessment.csv) |
 | [03 — Third-Party Risk](projects/03-third-party-risk/) | Supplier tiering, questionnaire review, evidence validation, and due diligence | [Supplier assessment](projects/03-third-party-risk/supplier-assessment.md) |
 | [04 — TX-RAMP Mapping](projects/04-tx-ramp-mapping/) | Family readiness crosswalk and permissive control-level practice mapping for a fictional Level 2 scenario | [Family crosswalk](projects/04-tx-ramp-mapping/control-family-crosswalk.csv) · [Control mapping](projects/04-tx-ramp-mapping/control-mapping.csv) |
+| [Purview DLP/Privacy Design Lab](purview-dlp-privacy/) | Proposed data classification, sensitivity labeling, and DLP rule design for GDPR/CCPA; configuration lab only | [Policy](purview-dlp-privacy/policies/data-classification-privacy-policy.md) · [Label schema](purview-dlp-privacy/configs/sensitivity-labels.json) · [DLP rules](purview-dlp-privacy/configs/dlp-policy-rules.yaml) |
 
 ## Framework Mapping
 

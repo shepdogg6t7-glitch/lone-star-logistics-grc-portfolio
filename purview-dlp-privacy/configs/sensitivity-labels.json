@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "platform": "Microsoft Purview Information Protection (illustrative schema)",
+  "organization": "Lone Star Logistics (simulated)",
+  "documentStatus": "design-lab-not-deployed",
+  "deploymentStatus": "not-deployed",
+  "note": "Illustrative label/auto-labeling design. Not active in a tenant. Confirm exact Microsoft Purview predefined SIT display names or create custom SITs before implementation.",
+  "labels": [
+    {
+      "name": "Public",
+      "displayName": "Public",
+      "priority": 0,
+      "tooltip": "Approved for external distribution.",
+      "protection": {
+        "encryption": false,
+        "watermark": null
+      },
+      "autoLabeling": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Internal",
+      "displayName": "Internal Only",
+      "priority": 1,
+      "tooltip": "General business data for Lone Star Logistics personnel only.",
+      "protection": {
+        "encryption": false,
+        "header": "INTERNAL - LONE STAR LOGISTICS"
+      },
+      "autoLabeling": {
+        "enabled": false
+      }
+    },
+    {
+      "name": "Confidential-PII",
+      "displayName": "Confidential - PII (GDPR/CCPA)",
+      "priority": 2,
+      "tooltip": "Contains customer or employee PII regulated under GDPR or CCPA.",
+      "protection": {
+        "encryption": true,
+        "permissions": "AuthenticatedUsersViewEdit",
+        "header": "CONFIDENTIAL - REGULATED PII"
+      },
+      "autoLabeling": {
+        "enabled": true,
+        "sensitiveInformationTypes": [
+          "U.S. Individual Taxpayer Identification Number (ITIN)",
+          "EU Debit Card Number",
+          "Physical Addresses"
+        ],
+        "minConfidence": "Medium",
+        "minCount": 3
+      }
+    },
+    {
+      "name": "Restricted-Regulated",
+      "displayName": "Restricted - High-Risk PII",
+      "priority": 3,
+      "tooltip": "Highly sensitive SSNs, Driver Licenses, or EU National IDs. External sharing blocked.",
+      "protection": {
+        "encryption": true,
+        "permissions": "RestrictedGroupOnly",
+        "watermark": "RESTRICTED - DO NOT DISTRIBUTE",
+        "blockExternalSharing": true
+      },
+      "autoLabeling": {
+        "enabled": true,
+        "sensitiveInformationTypes": [
+          "U.S. Social Security Number (SSN)",
+          "U.S. Driver's License Number",
+          "EU National Identification Number"
+        ],
+        "minConfidence": "High",
+        "minCount": 1
+      }
+    }
+  ]
+}

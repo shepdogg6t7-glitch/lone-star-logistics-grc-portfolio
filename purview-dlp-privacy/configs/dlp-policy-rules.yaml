@@ -1,0 +1,58 @@
+formatNote: >
+  Illustrative DLP rule design/pseudo-schema. This is not a native Microsoft Purview
+  export or a supported DLP-as-Code format, and it is not executable as-is.
+status: design-only-not-deployed
+organization: Lone Star Logistics (simulated)
+policy:
+  name: "LSL-DLP-GDPR-CCPA-Protection"
+  description: "Proposed design for Tier 3/Tier 4 data classification controls across M365 workloads and endpoints."
+  mode: "Enable"
+  status: "design-only-not-deployed"
+  workloads:
+    - Exchange
+    - SharePoint
+    - OneDrive
+    - EndpointDevices
+  rules:
+    - name: "Block-External-Restricted-PII"
+      priority: 1
+      conditions:
+        contentContainsSensitiveInformation:
+          - name: "U.S. Social Security Number (SSN)"
+            minCount: 1
+            confidenceLevel: "High"
+          - name: "U.S. Driver's License Number"
+            minCount: 1
+            confidenceLevel: "High"
+          - name: "EU National Identification Number"
+            minCount: 1
+            confidenceLevel: "High"
+      accessScope: "NotInOrganization"
+      actions:
+        blockAccess: true
+        blockAccessScope: "All"
+        encryptContent: true
+      notifyUser:
+        enabled: true
+        policyTip: "Proposed block: External transmission of Restricted PII (SSN, Driver's License, or EU National ID) is prohibited under the GDPR/CCPA design."
+      generateIncidentReport:
+        enabled: true
+        severity: "High"
+        alertAdmin: "grc-soc-alerts@lonestarlogistics.example"
+    - name: "Warn-Bulk-Confidential-PII-Sharing"
+      priority: 2
+      conditions:
+        contentContainsSensitivityLabel:
+          - "Confidential-PII"
+      accessScope: "NotInOrganization"
+      actions:
+        blockAccess: true
+        allowOverride: true
+        requireBusinessJustification: true
+      notifyUser:
+        enabled: true
+        policyTip: "Proposed warning: This file carries a Confidential - PII (GDPR/CCPA) label. Provide a business justification before sharing externally."
+      generateIncidentReport:
+        enabled: true
+        severity: "Medium"
+  sitNameNote: "Confirm exact Microsoft Purview predefined SIT display names or create custom SITs before implementation."
