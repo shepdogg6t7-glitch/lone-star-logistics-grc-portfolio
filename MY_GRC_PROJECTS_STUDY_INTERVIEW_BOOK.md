@@ -83,7 +83,7 @@ The SA-12 family association is explicitly an inference and must be checked agai
 
 **Workflow:** `.github/workflows/portfolio-validation.yml`
 
-GitHub Actions runs on relevant pushes and pull requests touching the four project directories. The workflow runs 30 tests: 13 portfolio tests, 7 supplier-decision tests, 3 control-mapping tests, and 7 family-crosswalk tests. Four validators check the portfolio, supplier decision, TX-RAMP control mapping, and TX-RAMP family crosswalk.
+GitHub Actions runs on relevant pushes and pull requests touching the four project directories and `purview-dlp-privacy/`. The workflow runs 33 tests: 13 portfolio tests, 7 supplier-decision tests, 3 control-mapping tests, 7 family-crosswalk tests, and 3 Purview validator tests. Five validators check the portfolio, supplier decision, TX-RAMP control mapping, TX-RAMP family crosswalk, and Purview XML/JSON/YAML/PowerShell alignment.
 
 Workflow hardening includes:
 
