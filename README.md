@@ -60,6 +60,7 @@ subgraph group_mapping["Framework Mapping"]
   node_tx_project["TX-RAMP practice"]
   node_tx_crosswalk["Family readiness crosswalk"]
   node_tx_controlmap["Control-level mappings"]
+  node_purview["Purview DLP & privacy lab"]
 end
 
 subgraph group_validation["Artifact Validation"]
@@ -67,6 +68,7 @@ subgraph group_validation["Artifact Validation"]
   node_supplier_validator["Decision validator"]
   node_crosswalk_validator["Crosswalk validator"]
   node_tx_validator["Control map validator"]
+  node_purview_validator["Purview validator"]
 end
 
 node_engineer(("Portfolio reader"))
@@ -75,6 +77,7 @@ node_engineer -->|"explores"| node_risk_project
 node_engineer -->|"explores"| node_iso_project
 node_engineer -->|"explores"| node_supplier_project
 node_engineer -->|"explores"| node_tx_project
+node_engineer -->|"explores"| node_purview
 node_policies -->|"includes"| node_access_policy
 node_policies -->|"includes"| node_incident_plan
 node_policies -->|"includes"| node_vendor_policy
@@ -90,6 +93,7 @@ node_portfolio_validator -->|"validates artifacts"| node_supplier_project
 node_supplier_validator -->|"checks decision"| node_supplier_project
 node_crosswalk_validator -->|"checks crosswalk"| node_tx_crosswalk
 node_tx_validator -->|"checks mappings"| node_tx_controlmap
+node_purview_validator -->|"checks lab"| node_purview
 node_tx_project -->|"includes"| node_tx_crosswalk
 node_tx_project -->|"includes"| node_tx_controlmap
 
@@ -112,6 +116,8 @@ click node_incident_register "https://github.com/shepdogg6t7-glitch/lone-star-lo
 click node_portfolio_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/01-risk-assessment/validate_portfolio.py"
 click node_supplier_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/03-third-party-risk/validate_decision.py"
 click node_crosswalk_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/validate_crosswalk.py"
+click node_purview "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/tree/main/purview-dlp-privacy"
+click node_purview_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/purview-dlp-privacy/validate_purview.py"
 click node_tx_validator "https://github.com/shepdogg6t7-glitch/lone-star-logistics-grc-portfolio/blob/main/projects/04-tx-ramp-mapping/validate_tx_ramp.py"
 
 classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
@@ -126,7 +132,8 @@ class node_policies,node_access_policy,node_incident_plan,node_vendor_policy,nod
 class node_risk_register,node_risk_project,node_iso_project,node_supplier_project,node_supplier_rules toneAmber
 class node_network,node_hardening,node_audit_results toneMint
 class node_tx_project,node_tx_crosswalk,node_tx_controlmap toneRose
-class node_portfolio_validator,node_supplier_validator,node_crosswalk_validator,node_tx_validator,node_engineer toneIndigo
+class node_purview toneTeal
+class node_portfolio_validator,node_supplier_validator,node_crosswalk_validator,node_tx_validator,node_purview_validator,node_engineer toneIndigo
 ```
 
 ## Repository Structure
