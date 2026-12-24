@@ -47,7 +47,8 @@
         "sensitiveInformationTypes": [
           "U.S. Individual Taxpayer Identification Number (ITIN)",
           "EU Debit Card Number",
-          "Physical Addresses"
+          "Physical Addresses",
+          "3PL-Customs-Manifest-Sensitive"
         ],
         "minConfidence": "Medium",
         "minCount": 3
@@ -69,7 +70,8 @@
         "sensitiveInformationTypes": [
           "U.S. Social Security Number (SSN)",
           "U.S. Driver's License Number",
-          "EU National Identification Number"
+          "EU National Identification Number",
+          "3PL-Driver-CDL-Profile"
         ],
         "minConfidence": "High",
         "minCount": 1

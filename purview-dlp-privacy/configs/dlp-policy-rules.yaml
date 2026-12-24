@@ -27,6 +27,9 @@ policy:
           - name: "EU National Identification Number"
             minCount: 1
             confidenceLevel: "High"
+          - name: "3PL-Driver-CDL-Profile"
+            minCount: 1
+            confidenceLevel: "High"
       accessScope: "NotInOrganization"
       actions:
         blockAccess: true
