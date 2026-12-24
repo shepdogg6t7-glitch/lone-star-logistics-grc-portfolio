@@ -128,3 +128,26 @@ Write these in your own words; focus on the decision, the trade-off, and what yo
 - Confirm the hypothetical state-agency contract scope and impact categorization before describing Level 2 as the scenario target.
 - Keep evidence requests distinct from collected evidence; replace simulation language only when real evidence exists.
 - Revisit residual-risk estimates after each treatment is implemented and independently validated.
+
+---
+
+## 7. Purview DLP & Privacy Design Lab (`purview-dlp-privacy/`)
+
+**Status boundary:** Design lab and configuration artifact set only. None of the policies, labels, or PowerShell scripts are deployed in a live Microsoft 365 tenant.
+
+### Purpose & Scope
+
+Demonstrates how a 3PL logistics organization translates **GDPR** (Art. 5, 32, 44–49 in scope) and **CCPA/CPRA** (§ 1798.100, § 1798.105, § 1798.150) obligations into technical classification and Data Loss Prevention (DLP) controls across Exchange, SharePoint, OneDrive, Teams, and endpoint DLP. The current PowerShell script scopes endpoint DLP to the CCPA policy; the GDPR policy is mailbox/cloud-workload scoped.
+
+### Architecture & Artifacts
+
+- **Policy Standard (`policies/data-classification-privacy-policy.md`):** Establishes the 4-tier classification baseline, handling requirements, and DSAR response workflow.
+- **4-Tier Label Taxonomy (`configs/sensitivity-labels.json`):** Maps `Public`, `Internal`, `Confidential-PII`, and `Restricted-Regulated` to encryption, visual markings, and auto-labeling triggers.
+- **Custom 3PL SIT XML (`custom-3pl-sits.xml`):** Defines regex patterns and proximity keyword dictionaries (within 300 characters) for `3PL-Driver-CDL-Profile` (CDL/FMCSA/DOT records) and `3PL-Customs-Manifest-Sensitive` (Bill of Lading and EIN identifiers).
+- **DLP Policy Design (`configs/dlp-policy-rules.yaml`) & Deployment Script (`New-3PLDLPPolicies.ps1`):** Designed to enforce hard blocks on external sharing, with endpoint DLP in the CCPA policy for removable-media controls. The YAML design includes business-justified overrides for Confidential-PII; the PowerShell script’s GDPR rule supports override-with-justification, while the CCPA rule is configured as a hard block with alerting. The script defaults to `TestWithNotifications` (test mode with user Policy Tips) so compliance teams can tune false positives in Activity Explorer for 14 days before enabling hard blocks.
+
+### Interview Talking Points
+
+- **Interview talking point (Phased Rollout):** Deploying strict DLP blocks immediately in production breaks legitimate 3PL dispatch and customs workflows. The PowerShell script defaults to `TestWithNotifications` (test mode with user Policy Tips) so compliance teams can tune false positives in Activity Explorer for 14 days before enabling hard blocks.
+- **Interview talking point (Custom SITs vs. Built-In SITs):** Built-in SITs catch universal identifiers like SSNs and IBANs, but 3PL operations rely on domain-specific records like driver profiles (`3PL-DRV-#####`) and Bills of Lading (`BOL-########`). Pairing regex patterns with FMCSA/customs keyword proximity reduces false positives on generic alphanumeric strings.
+- **Interview talking point (Honest Scope):** Present this module as a configuration and policy design lab—never claim live M365 tenant administration or production DLP enforcement experience unless gained in a real environment.
