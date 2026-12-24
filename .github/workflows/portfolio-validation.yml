@@ -7,6 +7,7 @@ on:
       - "projects/02-iso27001-gap-assessment/**"
       - "projects/03-third-party-risk/**"
       - "projects/04-tx-ramp-mapping/**"
+      - "purview-dlp-privacy/**"
       - ".github/workflows/portfolio-validation.yml"
   push:
     paths:
@@ -14,6 +15,7 @@ on:
       - "projects/02-iso27001-gap-assessment/**"
       - "projects/03-third-party-risk/**"
       - "projects/04-tx-ramp-mapping/**"
+      - "purview-dlp-privacy/**"
       - ".github/workflows/portfolio-validation.yml"
 
 jobs:
@@ -41,3 +43,7 @@ jobs:
         run: python3 -m unittest discover -s projects/04-tx-ramp-mapping -p 'test_validate_crosswalk.py' -v
       - name: Validate TX-RAMP family crosswalk
         run: python3 projects/04-tx-ramp-mapping/validate_crosswalk.py
+      - name: Run Purview DLP & privacy lab tests
+        run: python3 -m unittest discover -s purview-dlp-privacy -p 'test_validate_purview.py' -v
+      - name: Validate Purview DLP & privacy lab
+        run: python3 purview-dlp-privacy/validate_purview.py
